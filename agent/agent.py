@@ -8,21 +8,54 @@ from agno.agent.agent import Agent
 from agno.app.agui.app import AGUIApp
 from agno.models.openai import OpenAIChat
 from agno.tools.yfinance import YFinanceTools
-from frontend_tools import add_proverb, set_theme_color
+from frontend_tools import (
+    add_proverb, 
+    set_theme_color, 
+    increment_counter, 
+    clear_proverbs, 
+    create_task, 
+    complete_task, 
+    generate_markdown_content, 
+    improve_text,
+    create_alert,
+    show_progress,
+    create_button,
+    create_form,
+    create_card
+)
 
 dotenv.load_dotenv()
 
 agent = Agent(
   model=OpenAIChat(id="gpt-4o"),
   tools=[
-    # Example of a backend tool, defined and handled in your agno agent
+    # Backend tools - handled by the agno agent
     YFinanceTools(stock_price=True, historical_prices=True),
-    # Example of frontend tools, handled in the frontend Next.js app
+    
+    # Frontend tools - handled in the frontend Next.js app
     add_proverb,
     set_theme_color,
+    increment_counter,
+    clear_proverbs,
+    create_task,
+    complete_task,
+    generate_markdown_content,
+    improve_text,
+    create_alert,
+    show_progress,
+    create_button,
+    create_form,
+    create_card,
   ],
-  description="You are an investment analyst that researches stock prices, analyst recommendations, and stock fundamentals.",
-  instructions="Format your response using markdown and use tables to display data where possible.",
+  description="You are a helpful AI assistant that can help with investment analysis, UI interactions, task management, and content generation. You have access to both backend tools (like stock data) and frontend tools (like UI updates).",
+  instructions=[
+    "You can research stock prices and provide investment insights using YFinance tools.",
+    "You can interact with the UI by changing themes, adding proverbs, managing tasks, and updating content.",
+    "When users ask for stock data, use the appropriate YFinance tools and the data will be displayed in beautiful UI components.",
+    "When users ask to change UI elements, use the frontend tools to update the interface in real-time.",
+    "Format your responses using markdown when appropriate.",
+    "Be helpful, friendly, and demonstrate the full capabilities of the CopilotKit integration."
+  ],
 )
 
 agui_app = AGUIApp(
